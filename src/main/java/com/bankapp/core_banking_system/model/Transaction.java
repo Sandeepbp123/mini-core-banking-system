@@ -4,6 +4,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
@@ -13,7 +14,18 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@Entity
+@Table(name = "transactions")
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Transaction {
 
     @Id
@@ -26,7 +38,7 @@ public class Transaction {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private TransactionType type; // DEPOSIT, WITHDRAW, TRANSFER_IN, TRANSFER_OUT
+    private TransactionType type;
 
     @Column(nullable = false)
     private BigDecimal amount;
@@ -34,7 +46,7 @@ public class Transaction {
     @Column(nullable = false)
     private BigDecimal balanceAfter;
 
-    private String relatedAccountNumber; // for transfers, the other account involved
+    private String relatedAccountNumber;
 
     @Column(nullable = false)
     private LocalDateTime timestamp;
@@ -43,20 +55,4 @@ public class Transaction {
     protected void onCreate() {
         this.timestamp = LocalDateTime.now();
     }
-
-    // public static Transaction builder() {
-    //     // TODO Auto-generated method stub
-    //     throw new UnsupportedOperationException("Unimplemented method 'builder'");
-    // }
-
-    public Transaction account(Account account2) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'account'");
-    }
-
-    public Object type(TransactionType withdraw) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'type'");
-    }
 }
-
